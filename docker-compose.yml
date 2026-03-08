@@ -1,0 +1,30 @@
+name: booking-order-app
+services:
+  postgres:
+    container_name: postgres
+    image: postgres:15-alpine
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+      POSTGRES_DB: user_service
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  user-service:
+    container_name: user-service
+    image: django78910/user-service:1
+    ports:
+      - "8001:8001"
+    env_file:
+      - .env
+    depends_on:
+      - postgres
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+volumes:
+  postgres_data:
